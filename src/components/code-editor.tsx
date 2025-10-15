@@ -40,8 +40,7 @@ function PureCodeEditor({ content, onSaveContent, status }: EditorProps) {
         editorRef.current = null;
       }
     };
-    // NOTE: we only want to run this effect once
-    // eslint-disable-next-line
+    // NOTE: Re-run when content changes to reinitialize editor
   }, [content]);
 
   useEffect(() => {

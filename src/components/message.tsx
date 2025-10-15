@@ -226,9 +226,9 @@ const PurePreviewMessage = ({
               return (
                 <div className="relative" key={toolCallId}>
                   <DocumentPreview
-                    args={{ ...part.output, isUpdate: true }}
+                    args={part.output?.title && part.output?.kind ? { title: part.output.title, kind: part.output.kind, isUpdate: true } : undefined}
                     isReadonly={isReadonly}
-                    result={part.output}
+                    result={part.output?.id && part.output?.title && part.output?.kind ? { id: part.output.id, title: part.output.title, kind: part.output.kind } : undefined}
                   />
                 </div>
               );

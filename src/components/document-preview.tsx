@@ -22,10 +22,22 @@ import { ImageEditor } from "./image-editor";
 import { SpreadsheetEditor } from "./sheet-editor";
 import { Editor } from "./text-editor";
 
+type DocumentResult = {
+  id: string;
+  title: string;
+  kind: ArtifactKind;
+};
+
+type DocumentArgs = {
+  title: string;
+  kind: ArtifactKind;
+  isUpdate?: boolean;
+};
+
 type DocumentPreviewProps = {
   isReadonly: boolean;
-  result?: any;
-  args?: any;
+  result?: DocumentResult;
+  args?: DocumentArgs;
 };
 
 export function DocumentPreview({
@@ -81,7 +93,7 @@ export function DocumentPreview({
   }
 
   if (isDocumentsFetching) {
-    return <LoadingSkeleton artifactKind={result.kind ?? args.kind} />;
+    return <LoadingSkeleton artifactKind={result?.kind ?? args?.kind ?? "text"} />;
   }
 
   const document: Document | null = previewDocument
@@ -103,11 +115,13 @@ export function DocumentPreview({
 
   return (
     <div className="relative w-full cursor-pointer">
-      <HitboxLayer
-        hitboxRef={hitboxRef}
-        result={result}
-        setArtifact={setArtifact}
-      />
+      {result && (
+        <HitboxLayer
+          hitboxRef={hitboxRef}
+          result={result}
+          setArtifact={setArtifact}
+        />
+      )}
       <DocumentHeader
         isStreaming={artifact.status === "streaming"}
         kind={document.kind}
@@ -149,7 +163,7 @@ const PureHitboxLayer = ({
   setArtifact,
 }: {
   hitboxRef: React.RefObject<HTMLDivElement | null>;
-  result: any;
+  result: DocumentResult;
   setArtifact: (
     updaterFn: UIArtifact | ((currentArtifact: UIArtifact) => UIArtifact)
   ) => void;
