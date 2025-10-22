@@ -28,7 +28,6 @@ export default async function Page() {
           initialMessages={[]}
           initialVisibilityType="private"
           isReadonly={false}
-          key={id}
         />
         <DataStreamHandler />
       </>
@@ -44,7 +43,6 @@ export default async function Page() {
         initialMessages={[]}
         initialVisibilityType="private"
         isReadonly={false}
-        key={id}
       />
       <DataStreamHandler />
     </>
