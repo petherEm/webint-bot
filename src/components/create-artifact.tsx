@@ -5,6 +5,7 @@ import type { Suggestion } from "@/lib/db/schema";
 import type { ChatMessage, CustomUIDataTypes } from "@/lib/types";
 import type { UIArtifact } from "./artifact";
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type ArtifactActionContext<M = any> = {
   content: string;
   handleVersionChange: (type: "next" | "prev" | "toggle" | "latest") => void;
@@ -15,6 +16,7 @@ export type ArtifactActionContext<M = any> = {
   setMetadata: Dispatch<SetStateAction<M>>;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ArtifactAction<M = any> = {
   icon: ReactNode;
   label?: string;
@@ -33,6 +35,7 @@ export type ArtifactToolbarItem = {
   onClick: (context: ArtifactToolbarContext) => void;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ArtifactContent<M = any> = {
   title: string;
   content: string;
@@ -49,11 +52,13 @@ type ArtifactContent<M = any> = {
   setMetadata: Dispatch<SetStateAction<M>>;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type InitializeParameters<M = any> = {
   documentId: string;
   setMetadata: Dispatch<SetStateAction<M>>;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ArtifactConfig<T extends string, M = any> = {
   kind: T;
   description: string;
@@ -68,13 +73,14 @@ type ArtifactConfig<T extends string, M = any> = {
   }) => void;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export class Artifact<T extends string, M = any> {
   readonly kind: T;
   readonly description: string;
   readonly content: ComponentType<ArtifactContent<M>>;
   readonly actions: ArtifactAction<M>[];
   readonly toolbar: ArtifactToolbarItem[];
-  readonly initialize?: (parameters: InitializeParameters) => void;
+  readonly initialize?: (parameters: InitializeParameters<M>) => void;
   readonly onStreamPart: (args: {
     setMetadata: Dispatch<SetStateAction<M>>;
     setArtifact: Dispatch<SetStateAction<UIArtifact>>;
